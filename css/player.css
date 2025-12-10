@@ -1,0 +1,333 @@
+/* 
+   PLAYER.CSS - V4.1
+   Implements the "Stitch Vision" vertical mobile player.
+*/
+
+:root {
+    /* Fallback variables if stitch.css fails */
+    --bg-dark: #101d22;
+    --bg-light: #f6f8f8;
+    --primary: #13b6ec;
+    --surface: rgba(35, 63, 72, 0.5);
+    --surface-solid: #233f48;
+    --text-white: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.7);
+    --font-main: 'Inter', sans-serif;
+    --radius-lg: 0.75rem;
+    /* 12px */
+    --radius-full: 9999px;
+}
+
+body.player-body {
+    background-color: var(--bg-dark);
+    font-family: var(--font-main);
+    color: var(--text-white);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.player-shell {
+    max-width: 480px;
+    /* Mobile width constraint on desktop */
+    margin: 0 auto;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: var(--bg-dark);
+    /* Ensure background fills */
+}
+
+/* --- HEADER --- */
+.player-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background-color: var(--bg-dark);
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-white);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.header-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-align: center;
+    flex: 1;
+    margin: 0;
+}
+
+/* --- VISUAL STAGE --- */
+.player-stage-container {
+    padding: 1rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    /* Push content down if height varies */
+}
+
+.visual-stage {
+    width: 100%;
+    /* aspect-ratio: 9/16; Enforce vertical ratio */
+    aspect-ratio: 9/16;
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.stage-overlay {
+    background: linear-gradient(to top, rgba(16, 29, 34, 0.9), transparent);
+    padding: 1.5rem;
+    width: 100%;
+}
+
+.text-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.slide-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.slide-text {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* --- CONTROLS --- */
+.player-controls {
+    padding: 0 1rem 0.75rem 1rem;
+}
+
+.control-card {
+    background-color: var(--surface);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.control-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    overflow: hidden;
+}
+
+.block-title {
+    flex: 1;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+}
+
+.play-fab {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-dark);
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.play-fab .material-symbols-outlined {
+    font-size: 32px;
+}
+
+/* --- PROGRESS BAR --- */
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.time-label {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    width: 35px;
+    /* Fixed width prevents jitter */
+}
+
+.progress-track {
+    flex-grow: 1;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    position: relative;
+    cursor: not-allowed;
+    /* Locked by default */
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--primary);
+    border-radius: var(--radius-full);
+    width: 0%;
+    /* Dynamic */
+    transition: width 0.1s linear;
+}
+
+.progress-thumb {
+    width: 16px;
+    height: 16px;
+    background-color: #fff;
+    border: 4px solid var(--primary);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    left: 0%;
+    /* Dynamic */
+    transition: left 0.1s linear;
+}
+
+/* --- FOOTER --- */
+.player-footer {
+    padding: 0.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-white);
+    width: 48px;
+    height: 48px;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-label {
+    flex: 1;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.5rem;
+    min-height: 3.5rem;
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1rem;
+}
+
+/* Switch Toggle Component */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 51px;
+    height: 31px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--surface-solid);
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 27px;
+    width: 27px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+input:checked+.slider {
+    background-color: var(--primary);
+}
+
+input:checked+.slider:before {
+    transform: translateX(20px);
+}
+
+.safe-area-spacer {
+    height: 20px;
+    background: transparent;
+}

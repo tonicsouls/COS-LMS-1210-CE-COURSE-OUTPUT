@@ -1,0 +1,417 @@
+/**
+ * STITCH.CSS
+ * Project Stitch (Sprint 2) Visual Upgrade
+ * Decoupled UI Layer
+ */
+
+:root {
+    /* Method Colors (V6 Schema) */
+    --method-definition: #607d8b;
+    /* Blue Grey */
+    --method-narrative: #2978b5;
+    /* Strong Blue */
+    --method-socratic: #2e8b57;
+    /* Sea Green */
+    --method-case-study: #d84315;
+    /* Deep Orange */
+    --method-contrast: #c62828;
+    /* Red */
+    --method-game: #ffb300;
+    /* Amber */
+}
+
+/* ============================
+   1. VISUAL METHOD CODING
+   ============================ */
+.lesson-card {
+    border-left: 4px solid var(--method-definition);
+    /* Default */
+    transition: all 0.2s ease;
+}
+
+.lesson-card.method-narrative {
+    border-left-color: var(--method-narrative);
+}
+
+.lesson-card.method-socratic {
+    border-left-color: var(--method-socratic);
+}
+
+.lesson-card.method-case_study {
+    border-left-color: var(--method-case-study);
+}
+
+.lesson-card.method-contrast {
+    border-left-color: var(--method-contrast);
+}
+
+.lesson-card.method-game {
+    border-left-color: var(--method-game);
+}
+
+.method-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #f5f5f5;
+    color: #666;
+    border: 1px solid #ddd;
+}
+
+/* ============================
+   2. KANBAN ZOOM
+   ============================ */
+.kanban-board.zoomed-mode {
+    display: block;
+    /* Stack instead of grid */
+    padding: 20px;
+}
+
+.kanban-column.zoomed {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.kanban-column.zoomed .drop-zone {
+    min-height: 400px;
+}
+
+.btn-icon.zoom-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 4px;
+    border-radius: 50%;
+}
+
+.btn-icon.zoom-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* ============================
+   3. SAFETY LATCH (POPOVER)
+   ============================ */
+.lesson-summary-popover {
+    position: absolute;
+    width: 300px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    overflow: hidden;
+    animation: popIn 0.15s ease-out;
+    border: 1px solid #eee;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.popover-header {
+    background: #f8f9fa;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.popover-header strong {
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.popover-body {
+    padding: 16px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.popover-body p {
+    margin: 4px 0;
+}
+
+.popover-actions {
+    padding: 12px 16px;
+    border-top: 1px solid #eee;
+    background: #fff;
+    text-align: right;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #999;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+/* ============================
+   4. LAW LIBRARY (S2.4)
+   ============================ */
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 20px;
+    background: #f4f6f8;
+    min-height: calc(100vh - 120px);
+}
+
+/* S4.3: THEMES */
+body.theme-light {
+    --bg-body: #f5f5f5;
+    --surface: #ffffff;
+    --border: #ddd;
+    --text-primary: #333;
+    --text-secondary: #666;
+}
+
+body.theme-matrix {
+    --bg-body: #000;
+    --surface: #0a0a0a;
+    --primary: #00ff41;
+    --border: #003b00;
+    --text-primary: #00ff41;
+    --text-secondary: #008f11;
+}
+
+.library-header {
+    background: white;
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.library-header h2 {
+    margin: 0;
+}
+
+.search-bar input {
+    padding: 10px 16px;
+    width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 24px;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.search-bar input:focus {
+    width: 400px;
+    border-color: #2978b5;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(41, 120, 181, 0.1);
+}
+
+.lib-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.lib-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: #ddd;
+}
+
+.lib-card-header {
+    background: #f8f9fa;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 200;
+    color: #444;
+    border-bottom: 1px solid #eee;
+}
+
+.lib-section {
+    color: #2978b5;
+}
+
+.lib-id {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+.lib-card-body {
+    padding: 16px;
+    flex-grow: 1;
+}
+
+.lib-card-body h4 {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.lib-card-body p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #666;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.lib-card-footer {
+    padding: 12px 16px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tag-hour {
+    background: #e3f2fd;
+    color: #1565c0;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: #2978b5;
+    font-weight: 500;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-text:hover {
+    text-decoration: underline;
+}
+
+/* ============================
+   5. RESILIENCE UI (S3.1)
+   ============================ */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.save-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 16px;
+    border-right: 1px solid var(--border);
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+}
+
+.status-badge.status-saved {
+    background: rgba(46, 125, 50, 0.1);
+    color: #4cd137;
+    border: 1px solid rgba(46, 125, 50, 0.3);
+}
+
+.status-badge.status-saving {
+    background: rgba(245, 127, 23, 0.1);
+    color: #fbc531;
+    border: 1px solid rgba(245, 127, 23, 0.3);
+    animation: pulse 1.5s infinite;
+}
+
+.status-badge.status-error {
+    background: rgba(198, 40, 40, 0.1);
+    color: #e84118;
+    border: 1px solid rgba(198, 40, 40, 0.3);
+}
+
+.btn-ghost {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--text-primary);
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   S4.3: THEMES
+   ========================================= */
+body.theme-light {
+    --bg-body: #f5f5f5;
+    --surface: #ffffff;
+    --border: #ddd;
+    --text-primary: #333;
+    --text-secondary: #666;
+}
+
+body.theme-matrix {
+    --bg-body: #000;
+    --surface: #0a0a0a;
+    --primary: #00ff41;
+    --border: #003b00;
+    --text-primary: #00ff41;
+    --text-secondary: #008f11;
+}

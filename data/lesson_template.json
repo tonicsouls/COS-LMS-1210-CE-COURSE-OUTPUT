@@ -1,0 +1,49 @@
+{
+    "id": "lesson-{chip_id}",
+    "chip_id": "{chip_id}",
+    "meta": {
+        "title": "{Title of the Rule/Concept}",
+        "source": "{Source Code e.g. 83.100}",
+        "duration_minutes": 10,
+        "ce_grade": "{Grade Level 1-3}"
+    },
+    "content": {
+        "hook": {
+            "text": "{The 'why this matters' statement}",
+            "icon": "icon-name"
+        },
+        "translation": {
+            "headline": "{Simple Headline}",
+            "body": "{Plain English explanation of the rule}",
+            "audio_url": "optional-audio.mp3"
+        },
+        "breakdown": [
+            "{Key Point 1}",
+            "{Key Point 2}",
+            "{Key Point 3}"
+        ],
+        "scenario": {
+            "context": "{Real world situation}",
+            "action": "{What the professional does}",
+            "outcome": "{The compliant result}"
+        },
+        "media": {
+            "hero_image": "assets/{type}/{image_name}.jpg",
+            "video_embed": {
+                "type": "youtube|vimeo|blob",
+                "src": "{embed_code_or_url}",
+                "caption": "{Video Title}"
+            }
+        }
+    },
+    "assessment": {
+        "type": "notecard",
+        "qa_pairs": [
+            {
+                "q": "{Question text}",
+                "a": "{Answer text}"
+            }
+        ]
+    },
+    "status": "draft"
+}
